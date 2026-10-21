@@ -279,13 +279,20 @@ a{color:inherit}
 .plan.rec li::before{border-color:var(--accent)}
 .plan .btn{margin-top:auto;width:100%}
 .plan.rec .btn-outline{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.care{margin-top:20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 36px;align-items:center;padding:28px 32px;border-radius:24px;background:var(--accent-soft)}
-.care-price{font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--accent-text)}
+.after{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch;padding:28px;border-radius:24px;background:var(--accent-soft)}
+.after-head{display:flex;flex-direction:column;gap:8px;justify-content:center}
+.after-head h3{font-size:var(--t-lg);font-weight:800;letter-spacing:-.02em}
+.after-head p{color:var(--muted);font-size:var(--t-sm)}
+.care{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:18px;background:var(--surface);border:1px solid var(--line);min-width:0}
+.care-plus{border:2px solid var(--accent-text)}
+.care .tag{position:absolute;top:18px;right:18px;font-size:var(--t-xs);font-weight:800;padding:5px 10px;border-radius:999px;background:var(--accent);color:var(--on-accent)}
+.care-name{font-weight:800;font-size:var(--t-md)}
+.care-alt{font-size:var(--t-sm);color:var(--muted);margin-top:-4px}
+.care-note{font-size:var(--t-xs);color:var(--muted)}
+.care-price{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--accent-text)}
 .care-price small{font-size:var(--t-sm);font-weight:700;letter-spacing:0}
-.care p{color:var(--ink)}
-.care p b{font-weight:800}
 .care .tick{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.care .tick li{font-size:var(--t-xs);font-weight:700;padding:7px 12px;border-radius:999px;background:var(--surface);color:var(--ink);white-space:nowrap}
+.care .tick li{font-size:var(--t-xs);font-weight:700;padding:7px 12px;border-radius:999px;background:var(--accent-soft);color:var(--ink);white-space:nowrap}
 
 /* FAQ */
 .faq-grid{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:64px;align-items:start}
@@ -345,7 +352,7 @@ a{color:inherit}
 @media (max-width:900px){
   .nav-links a:not(.btn){display:none}
   .plans,.steps{grid-template-columns:minmax(0,1fr)}
-  .care{grid-template-columns:minmax(0,1fr)}
+  .after{grid-template-columns:minmax(0,1fr)}
   .compare thead{display:none}
   .compare,.compare tbody,.compare tr,.compare th,.compare td{display:block;width:auto}
   .compare tr{padding:20px 0;border-bottom:1px solid var(--line)}
@@ -464,10 +471,10 @@ a{color:inherit}
           <tbody>
             <tr><th scope="row">Who builds it</th><td data-label="Do it yourself">You, on nights and weekends</td><td class="us" data-label="Neon &amp; Main">We do, start to finish</td><td data-label="Agency">They do</td></tr>
             <tr><th scope="row">Design</th><td data-label="Do it yourself">A template other businesses also use</td><td class="us" data-label="Neon &amp; Main">Designed around your business</td><td data-label="Agency">Custom</td></tr>
-            <tr><th scope="row">Cost</th><td data-label="Do it yourself" class="num">$17 to $49 a month for the plan, plus your time</td><td class="us num" data-label="Neon &amp; Main">$750 to $3,500 once, then $500 a year</td><td data-label="Agency" class="num">Often $5,000 to $15,000</td></tr>
+            <tr><th scope="row">Cost</th><td data-label="Do it yourself" class="num">$17 to $49 a month for the plan, plus your time</td><td class="us num" data-label="Neon &amp; Main">$750 to $3,500 once, then from $25 a month</td><td data-label="Agency" class="num">Often $5,000 to $15,000</td></tr>
             <tr><th scope="row">See it before you pay</th><td data-label="Do it yourself">No, you build it first</td><td class="us" data-label="Neon &amp; Main">Yes, a free mockup</td><td data-label="Agency">Depends on the agency</td></tr>
             <tr><th scope="row">Writing the words</th><td data-label="Do it yourself">You</td><td class="us" data-label="Neon &amp; Main">We help, or write it all with Pro</td><td data-label="Agency">Varies by package</td></tr>
-            <tr><th scope="row">Changes later</th><td data-label="Do it yourself">You log in and figure it out</td><td class="us" data-label="Neon &amp; Main">Email us. Small updates are included</td><td data-label="Agency">Varies by contract</td></tr>
+            <tr><th scope="row">Changes later</th><td data-label="Do it yourself">You log in and figure it out</td><td class="us" data-label="Neon &amp; Main">Email us. Small updates included with Care</td><td data-label="Agency">Varies by contract</td></tr>
             <tr><th scope="row">If you ever leave</th><td data-label="Do it yourself">A Wix site can't be moved to another host</td><td class="us" data-label="Neon &amp; Main">Your domain and site files are yours</td><td data-label="Agency">Varies by contract</td></tr>
           </tbody>
         </table>
@@ -565,7 +572,7 @@ a{color:inherit}
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><h3>Fast hosting</h3><p>Hosted on Cloudflare's global network, so pages load quickly everywhere.</p></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><h3>Ready for Google</h3><p>Page titles, descriptions and your business details set up for search.</p></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg><h3>Your real details</h3><p>Your hours, services, photos and service area. No filler text.</p></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><h3>Changes by email</h3><p>Email what you want changed. Small updates come with your yearly plan.</p></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><h3>Changes by email</h3><p>Email what you want changed. Small updates come with the Care Plan.</p></li>
       </ul>
     </div>
   </section>
@@ -574,7 +581,7 @@ a{color:inherit}
     <div class="wrap">
       <div class="head">
         <h2 id="price-h">Clear prices. <em>No surprises.</em></h2>
-        <p class="lead">One price to build your site, and one yearly fee to keep it running. Your mockup is free either way.</p>
+        <p class="lead">One price to build your site, then a simple plan to keep it running. Your mockup is free either way.</p>
       </div>
       <div class="plans">
         <div class="plan">
@@ -615,10 +622,26 @@ a{color:inherit}
           <a class="btn btn-outline" href="#mockup">Start with a free mockup</a>
         </div>
       </div>
-      <div class="care">
-        <span class="care-price num">$500<small> / year</small></span>
-        <p><b>After launch, one yearly fee covers it all.</b> No monthly bills, no add-on apps.</p>
-        <ul class="tick"><li>Hosting</li><li>Your domain</li><li>Security</li><li>Small updates</li></ul>
+      <div class="after">
+        <div class="after-head">
+          <h3>After launch, pick a plan</h3>
+          <p>Pay yearly and get two months free. No add-on apps, no surprise fees.</p>
+        </div>
+        <div class="care">
+          <span class="care-name">Hosting Plan</span>
+          <span class="care-price num">$250<small> / year</small></span>
+          <span class="care-alt num">or $25 a month</span>
+          <ul class="tick"><li>Hosting</li><li>Your domain</li><li>Security</li></ul>
+          <p class="care-note">Changes to your site are quoted when you need them.</p>
+        </div>
+        <div class="care care-plus">
+          <span class="tag">Most complete</span>
+          <span class="care-name">Care Plan</span>
+          <span class="care-price num">$500<small> / year</small></span>
+          <span class="care-alt num">or $50 a month</span>
+          <ul class="tick"><li>Hosting</li><li>Your domain</li><li>Security</li><li>Small updates</li></ul>
+          <p class="care-note">Email us new hours, prices or photos and we update them.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -647,8 +670,8 @@ a{color:inherit}
           <p>Yes. Your domain is registered in your business's name, and your words, photos and site files stay yours.</p>
         </details>
         <details>
-          <summary>What does the $500 a year cover?</summary>
-          <p>Hosting, your domain renewal, security, and small updates such as new hours, prices or photos. Email us what you want changed and we take care of it.</p>
+          <summary>What do the yearly plans cover?</summary>
+          <p>The Hosting Plan ($250 a year or $25 a month) covers hosting, your domain renewal and security. The Care Plan ($500 a year or $50 a month) adds small updates such as new hours, prices or photos: email us what you want changed and we take care of it. On the Hosting Plan, changes are quoted when you need them.</p>
         </details>
         <details>
           <summary>Do I have to write everything myself?</summary>
