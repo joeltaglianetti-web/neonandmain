@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Website Questionnaire | Neon &amp; Main</title>
+<meta name="description" content="Tell us about your business so we can build your free website mockup.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=Tilt+Neon&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBFBF9; --alt:#F2F3F6; --surface:#FFFFFF; --ink:#0F1626; --muted:#596175; --line:#E2E4EA;
+  --accent:#8FD3FA; --accent-hover:#A9DEFC; --on-accent:#0F1626; --accent-soft:#E4F4FE; --accent-text:#1878B8;
+  --em-hl:#A9DDFB; --night:#080B16; --night-ink:#F3F4FA; --night-muted:#A7ADC4; --night-line:#252C4A;
+  --neon-rgb:143,214,255; --neon-core:#EAF8FF; --shadow-rgb:16,22,38; --head-bg:rgba(251,251,249,.84);
+  --display:'Schibsted Grotesk','Helvetica Neue',Arial,sans-serif;
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sign:'Tilt Neon','Arial Rounded MT Bold','Helvetica Neue',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1020; --alt:#10172B; --surface:#151C32; --ink:#EEF0F7; --muted:#A3AABF; --line:#252D47;
+    --accent:#8FD6FF; --accent-hover:#ABE1FF; --on-accent:#0A1424; --accent-soft:#132D45; --accent-text:#9AD9FF;
+    --em-hl:rgba(143,214,255,.16); --night:#05070F; --shadow-rgb:0,0,0; --head-bg:rgba(11,16,32,.84); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1020; --alt:#10172B; --surface:#151C32; --ink:#EEF0F7; --muted:#A3AABF; --line:#252D47;
+  --accent:#8FD6FF; --accent-hover:#ABE1FF; --on-accent:#0A1424; --accent-soft:#132D45; --accent-text:#9AD9FF;
+  --em-hl:rgba(143,214,255,.16); --night:#05070F; --shadow-rgb:0,0,0; --head-bg:rgba(11,16,32,.84); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px;border-radius:8px}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.site-head{position:sticky;top:0;z-index:20;background:var(--head-bg);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;max-width:1200px}
+.wordmark{font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.amp{font-family:var(--sign);font-weight:400;color:var(--accent-text);margin:0 .12em;text-shadow:0 0 14px rgba(var(--neon-rgb),.7)}
+.progress{font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
+.progress b{color:var(--ink)}
+.bar{height:3px;background:transparent}
+.bar i{display:block;height:100%;width:0;background:var(--accent);box-shadow:0 0 10px rgba(var(--neon-rgb),.8);transition:width .3s ease}
+
+.intro{padding:clamp(40px,7vw,80px) 0 28px;display:flex;flex-direction:column;gap:18px}
+.intro h1{font-size:clamp(38px,6.4vw,68px);font-weight:800;line-height:1;letter-spacing:-.04em;text-wrap:balance}
+.intro h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;background:linear-gradient(var(--em-hl),var(--em-hl)) 0 88%/100% .3em no-repeat;padding:0 .06em}
+.intro p{font-size:19px;color:var(--muted);max-width:60ch;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:4px 0 0}
+.facts li{font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;background:var(--accent-soft);color:var(--ink)}
+
+form{display:flex;flex-direction:column;gap:22px;padding-bottom:40px}
+fieldset{margin:0;border:1px solid var(--line);border-radius:22px;background:var(--surface);padding:clamp(20px,4vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;min-width:0}
+legend{float:left;width:100%;grid-column:1/-1;display:flex;align-items:baseline;gap:12px;padding:0;margin:0 0 4px;font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.025em;line-height:1.15}
+legend b{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--accent-text);font-size:1.1em}
+.sec-note{grid-column:1/-1;color:var(--muted);font-size:15px;margin-top:-8px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label,.group-label{font-weight:700;font-size:15px;line-height:1.35}
+.field label small,.group-label small{font-weight:500;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],input[type=url],textarea{font:inherit;font-size:16px;padding:13px 15px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%;transition:border-color .15s ease,box-shadow .15s ease}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+textarea{min-height:96px;resize:vertical}
+.checks{grid-column:1/-1;display:flex;flex-direction:column;gap:10px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{display:flex;align-items:flex-start;gap:11px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px;font-weight:500;line-height:1.4;min-width:0}
+.opt input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--accent-text)}
+.opt:has(input:checked){border-color:var(--accent-text);background:var(--accent-soft)}
+.opt small{display:block;color:var(--muted);font-size:13px}
+
+.prices{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.prices.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.price{padding:16px;border-radius:14px;background:var(--alt);display:flex;flex-direction:column;gap:2px;min-width:0}
+.price b{font-size:15px}
+.price strong{font-size:26px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.price span{font-size:13px;color:var(--muted);line-height:1.4}
+
+.submit{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0 0;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:18px 34px;border-radius:999px;font-family:var(--display);font-weight:700;font-size:17px;line-height:1;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .18s ease,background-color .18s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-accent{background:var(--accent);color:var(--on-accent);box-shadow:0 10px 26px -10px rgba(var(--neon-rgb),.7)}
+.btn-accent:hover{background:var(--accent-hover)}
+.btn-outline{border-color:var(--line);color:var(--ink);background:var(--surface);padding:11px 18px;font-size:15px}
+.note{font-size:14px;color:var(--muted);max-width:56ch}
+.status{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:18px;background:var(--accent-soft);text-align:left;width:100%}
+.status textarea{min-height:140px;font-size:14px}
+.done{padding:clamp(48px,8vw,96px) 0;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.done h2{font-size:clamp(34px,5vw,54px);font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.done p{font-size:19px;color:var(--muted);max-width:56ch}
+.done ol{margin:6px 0 0;padding-left:22px;color:var(--ink);font-weight:600;display:flex;flex-direction:column;gap:6px}
+
+.foot{background:var(--night);color:var(--night-muted);padding:40px 0;font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;max-width:1200px}
+.foot b{color:var(--night-ink);font-weight:800}
+.foot .amp{color:var(--neon-core);text-shadow:0 0 6px rgba(var(--neon-rgb),1),0 0 20px rgba(var(--neon-rgb),.6)}
+.foot a{color:var(--night-ink)}
+
+@media (max-width:680px){
+  fieldset,.opts,.prices,.prices.two{grid-template-columns:minmax(0,1fr)}
+  .progress span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.btn,.bar i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="wordmark" href="/">Neon <span class="amp">&amp;</span> Main</a>
+    <div class="progress" aria-live="polite"><b id="answered">0</b> <span>of <span id="total">0</span> answered</span></div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main class="wrap">
+  <section class="intro" id="intro">
+    <h1>Tell us about your <em>business.</em></h1>
+    <p>Your answers are what we build your free mockup from, so the more you share, the closer the first draft will be. Skip anything you're not sure about and we'll cover it on a call.</p>
+    <ul class="facts">
+      <li>About 15 minutes</li>
+      <li>Saves as you type on this device</li>
+      <li>Nothing to pay until you approve your mockup</li>
+    </ul>
+  </section>
+
+  <form id="q" novalidate></form>
+
+  <section class="done" id="done" hidden role="status">
+    <h2>Thanks, <span id="done-name">there</span>. We've got it.</h2>
+    <p>Your answers just landed in our inbox. Here's what happens next:</p>
+    <ol>
+      <li>Email your logo and photos to <a href="mailto:hello@neonandmain.com">hello@neonandmain.com</a> (full size, phone photos are fine).</li>
+      <li>We build your free mockup.</li>
+      <li>We walk through it together and make your changes.</li>
+      <li>You approve it, pick your plan, and we take it live.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span><b>Neon <span class="amp">&amp;</span> Main</b> &nbsp;Websites for local businesses</span>
+    <a href="mailto:hello@neonandmain.com">hello@neonandmain.com</a>
+  </div>
+</footer>
+
+<script>
+const WEB3FORMS_KEY = '8fc65d3e-d9d7-4e47-995b-2a7932f5028a';
+const EMAIL = 'hello@neonandmain.com';
+const STORE = 'nm-questionnaire-v1';
+
+// t: text (short), l: long text, e: email, p: phone, c: checkboxes, r: radio
+const SECTIONS = [
+  { title: 'Your business', fields: [
+    ['business', 'Business name, exactly as it should appear on the site', 't', { required: true }],
+    ['name', 'Your name and role', 't', { required: true }],
+    ['email', 'Your email', 'e', { required: true }],
+    ['phone', 'Your phone', 'p'],
+    ['approver', 'Anyone else who should approve the site', 't', { hint: 'partner, manager' }],
+    ['reach', 'Best way and time to reach you', 't', { hint: 'call, text or email' }],
+    ['what', 'In one or two sentences, what does your business do?', 'l'],
+    ['years', 'How long have you been in business?', 't'],
+    ['apart', 'Anything that sets you apart', 't', { hint: 'family-owned, certified, insured, awards' }]
+  ]},
+  { title: 'Services and customers', fields: [
+    ['services', 'Your main services or products, most important first', 'l'],
+    ['prices', 'Prices or starting prices you’re comfortable showing', 'l', { hint: 'or "call for a quote"' }],
+    ['customers', 'Who are your typical customers?', 't', { hint: 'homeowners, offices, restaurants, families' }],
+    ['asks', 'What do customers usually ask before they hire or buy from you?', 'l'],
+    ['goal', 'The one thing you want a visitor to do', 't', { hint: 'call, request a quote, book, order, visit' }],
+    ['more', 'Services you want more of, or want to stop getting asked about', 't'],
+    ['reviews', '2 or 3 customer reviews or quotes we may use', 'l', { hint: 'with first name or initials' }],
+    ['competitors', 'Local competitors or other websites you like, and what you like about them', 'l']
+  ]},
+  { title: 'Hours, location and contact', note: 'This is what customers will see on the site.', fields: [
+    ['show_phone', 'Phone number to show', 'p'],
+    ['show_email', 'Email to show and where form messages should go', 't'],
+    ['address', 'Street address to show', 't', { hint: 'or "don’t show" if you go to customers', full: true }],
+    ['area', 'Towns or areas you serve', 't', { full: true }],
+    ['hours', 'Business hours, day by day', 'l'],
+    ['hours_notes', 'Holiday, seasonal or by-appointment notes', 'l'],
+    ['social', 'Social media pages', 'l', { hint: 'Facebook, Instagram, Google, Yelp' }]
+  ]},
+  { title: 'Look and feel', fields: [
+    ['words', 'Three words that describe your business', 't', { hint: 'e.g. friendly, reliable, upscale' }],
+    ['colors', 'Colors you use now, or colors you like', 't', { hint: 'logo, truck, uniforms, sign' }],
+    ['avoid', 'Colors or styles to avoid', 't'],
+    ['style', 'More modern and clean, or warm and traditional?', 't'],
+    ['liked_sites', 'Websites you like the look of, from any industry, and why', 'l']
+  ]},
+  { title: 'Pages and features', note: 'Check everything you’d like. Not sure? Leave it blank and we’ll recommend what fits.', fields: [
+    ['pages', 'Pages', 'c', { options: ['Home', 'Services (one page, or a page per service)', 'About us / our team', 'Photo gallery or past work', 'Reviews', 'Service area', 'FAQ', 'Menu or price list', 'Contact'] }],
+    ['features', 'Features', 'c', { options: ['Tap-to-call button', 'Contact or quote request form', 'Online booking or appointments', 'Map and directions', 'Link to online ordering or payments', 'Job application / "we’re hiring" form', 'Spanish or another language'] }],
+    ['must_do', 'Anything else the site must do?', 'l'],
+    ['quote_qs', 'Questions a quote form should ask', 'l', { hint: 'e.g. square footage, how often, start date' }],
+    ['booking_tool', 'Booking or scheduling tool you already use, if any', 't', { full: true }]
+  ]},
+  { title: 'Photos, logo and words', note: 'Real photos of your work, team and place make the biggest difference. You’ll email them to us after you submit.', fields: [
+    ['logo', 'Do you have a logo?', 'r', { options: ['Yes, I’ll email it', 'No, I need one', 'Not sure'] }],
+    ['stock', 'OK to use stock photos where we don’t have yours?', 'r', { options: ['Yes', 'No, only my photos', 'Ask me first'] }],
+    ['photos', 'Photos you can send', 't', { hint: 'your work, team, vehicles, storefront, before and after', full: true }],
+    ['writing', 'Do you want us to write the text, or will you?', 'r', { options: ['Please write it', 'I’ll write it', 'A bit of both'] }],
+    ['existing_text', 'Anything already written we can use', 't', { hint: 'brochure, Facebook "About", flyer' }],
+    ['never', 'Anything we should never say or show?', 'l']
+  ]},
+  { title: 'Web address and current website', fields: [
+    ['domain', 'Do you own a web address (domain)? Which one?', 't'],
+    ['registrar', 'Where is it registered?', 't', { hint: 'GoDaddy, Google, Wix, Squarespace, not sure' }],
+    ['domain_ideas', 'If not, two or three names you’d like', 't', { hint: 'e.g. yourbusinessri.com' }],
+    ['current_site', 'Current website, if any, and what you dislike about it', 't'],
+    ['biz_email', 'Want a business email on your domain?', 't', { hint: 'e.g. info@yourbusiness.com' }],
+    ['google', 'Is your Google Business Profile set up and in your name?', 'r', { options: ['Yes', 'No', 'Not sure'] }]
+  ]},
+  { title: 'Package, plan and timing', note: 'All prices are flat. You pay nothing until you’ve seen and approved your free mockup.', prices: true, fields: [
+    ['package', 'Which package are you leaning toward?', 'r', { options: ['Starter, $750', 'Standard, $1,800', 'Pro, $3,500', 'Not sure yet'] }],
+    ['plan', 'After launch, which plan?', 'r', { options: ['Hosting Plan, $250 a year', 'Hosting Plan, $25 a month', 'Care Plan, $500 a year', 'Care Plan, $50 a month', 'Not sure yet'] }],
+    ['when', 'When would you like the site live? Any date it’s needed by?', 't', { full: true }],
+    ['other', 'Anything else we should know?', 'l', { full: true }]
+  ]}
+];
+
+const PRICE_HTML = `
+  <div class="prices">
+    <div class="price"><b>Starter</b><strong>$750</strong><span>One page, tap-to-call, hours and map, 1 round of revisions</span></div>
+    <div class="price"><b>Standard</b><strong>$1,800</strong><span>Up to 5 pages, contact, quote or booking forms, 2 rounds</span></div>
+    <div class="price"><b>Pro</b><strong>$3,500</strong><span>Up to 10 pages, copywriting, photo gallery, 3 rounds</span></div>
+  </div>
+  <div class="prices two">
+    <div class="price"><b>Hosting Plan</b><strong>$250<small style="font-size:14px;font-weight:600"> / yr</small></strong><span>or $25 a month. Hosting, your domain, security. Changes $50 per update</span></div>
+    <div class="price"><b>Care Plan</b><strong>$500<small style="font-size:14px;font-weight:600"> / yr</small></strong><span>or $50 a month. Hosting, domain, security and small updates</span></div>
+  </div>`;
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const form = document.getElementById('q');
+let html = '';
+SECTIONS.forEach((sec, si) => {
+  html += `<fieldset><legend><b>${si + 1}</b>${esc(sec.title)}</legend>`;
+  if (sec.note) html += `<p class="sec-note">${esc(sec.note)}</p>`;
+  if (sec.prices) html += PRICE_HTML;
+  sec.fields.forEach(([key, label, type, o = {}]) => {
+    const id = 'q-' + key;
+    const hint = o.hint ? ` <small>(${esc(o.hint)})</small>` : '';
+    const req = o.required ? ' required' : '';
+    if (type === 'c' || type === 'r') {
+      const kind = type === 'c' ? 'checkbox' : 'radio';
+      html += `<div class="checks" role="group" aria-labelledby="${id}-l"><span class="group-label" id="${id}-l">${esc(label)}${hint}</span><div class="opts">` +
+        o.options.map((opt, oi) => `<label class="opt"><input type="${kind}" name="${key}" value="${esc(opt)}" id="${id}-${oi}"><span>${esc(opt)}</span></label>`).join('') +
+        `</div></div>`;
+    } else {
+      const full = (type === 'l' || o.full) ? ' full' : '';
+      const input = type === 'l'
+        ? `<textarea id="${id}" name="${key}"${req}></textarea>`
+        : `<input id="${id}" name="${key}" type="${type === 'e' ? 'email' : type === 'p' ? 'tel' : 'text'}"${type === 'e' ? ' autocomplete="email"' : ''}${req}>`;
+      html += `<div class="field${full}"><label for="${id}">${esc(label)}${hint}</label>${input}</div>`;
+    }
+  });
+  html += `</fieldset>`;
+});
+html += `<input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+  <div class="submit">
+    <button class="btn btn-accent" type="submit" id="send">Send my answers</button>
+    <p class="note">After you send this, email your logo and photos to ${EMAIL}.</p>
+    <div class="status" id="err" hidden>
+      <p><b>We couldn’t send that automatically.</b> Your email app should open with your answers ready to send. If it didn’t, copy them below and email them to ${EMAIL}.</p>
+      <textarea id="composed" readonly aria-label="Your answers"></textarea>
+      <button class="btn btn-outline" type="button" id="copy">Copy answers</button>
+    </div>
+  </div>`;
+form.innerHTML = html;
+
+// Progress and saving
+const textEls = [...form.querySelectorAll('input[type=text],input[type=email],input[type=tel],textarea:not(#composed)')];
+const groups = [...new Set([...form.querySelectorAll('input[type=checkbox]:not(#botcheck),input[type=radio]')].map(i => i.name))];
+document.getElementById('total').textContent = textEls.length + groups.length;
+function collect() {
+  const d = {};
+  textEls.forEach(el => { d[el.name] = el.value; });
+  groups.forEach(g => { d[g] = [...form.querySelectorAll(`input[name="${g}"]:checked`)].map(i => i.value); });
+  return d;
+}
+function progress() {
+  const d = collect();
+  const n = Object.values(d).filter(v => Array.isArray(v) ? v.length : String(v).trim()).length;
+  const total = textEls.length + groups.length;
+  document.getElementById('answered').textContent = n;
+  document.getElementById('bar').style.width = (100 * n / total) + '%';
+  try { localStorage.setItem(STORE, JSON.stringify(d)); } catch (e) {}
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+  if (saved) {
+    textEls.forEach(el => { if (saved[el.name]) el.value = saved[el.name]; });
+    groups.forEach(g => (saved[g] || []).forEach(v => form.querySelectorAll(`input[name="${g}"]`).forEach(i => { if (i.value === v) i.checked = true; })));
+  }
+} catch (e) {}
+form.addEventListener('input', progress);
+form.addEventListener('change', progress);
+progress();
+
+// Build a readable email of all answers
+function summary(d) {
+  const out = [];
+  SECTIONS.forEach((sec, si) => {
+    out.push('', `== ${si + 1}. ${sec.title.toUpperCase()} ==`);
+    sec.fields.forEach(([key, label]) => {
+      const v = d[key];
+      const val = Array.isArray(v) ? (v.length ? v.join('; ') : '-') : (String(v || '').trim() || '-');
+      out.push(`${label}: ${val}`);
+    });
+  });
+  return out.join('\n').trim();
+}
+
+const sendBtn = document.getElementById('send');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = collect();
+  const missing = ['business', 'name', 'email'].find(k => !String(d[k] || '').trim());
+  if (missing) { const el = document.getElementById('q-' + missing); el.focus(); el.reportValidity && el.reportValidity(); return; }
+  const emailEl = document.getElementById('q-email');
+  if (!emailEl.checkValidity()) { emailEl.focus(); emailEl.reportValidity(); return; }
+  const subject = 'Website questionnaire: ' + d.business.trim();
+  const body = summary(d);
+  const fallback = () => {
+    document.getElementById('composed').value = 'To: ' + EMAIL + '\nSubject: ' + subject + '\n\n' + body;
+    document.getElementById('err').hidden = false;
+    window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body.slice(0, 1800));
+  };
+  sendBtn.disabled = true; sendBtn.textContent = 'Sending...';
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY, subject, from_name: 'Neon & Main questionnaire', replyto: d.email.trim(),
+        name: d.name.trim(), email: d.email.trim(), business: d.business.trim(), message: body,
+        botcheck: document.getElementById('botcheck').checked
+      })
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.message || 'failed');
+    try { localStorage.removeItem(STORE); } catch (e) {}
+    form.hidden = true; document.getElementById('intro').hidden = true;
+    document.getElementById('done-name').textContent = d.name.trim().split(/[\s,]/)[0] || 'there';
+    document.getElementById('done').hidden = false;
+    window.scrollTo(0, 0);
+  } catch (err) {
+    sendBtn.disabled = false; sendBtn.textContent = 'Send my answers';
+    fallback();
+  }
+});
+document.getElementById('copy').addEventListener('click', e => {
+  const ta = document.getElementById('composed');
+  try { navigator.clipboard.writeText(ta.value).then(() => { e.target.textContent = 'Copied'; }).catch(() => ta.select()); } catch (x) { ta.select(); }
+});
+</script>
+</body>
+</html>
