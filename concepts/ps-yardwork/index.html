@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PS Yardwork | Garden care in Westerly, Rhode Island (concept)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F1E8; --paper-2:#EDE7DA; --ink:#1E2722; --ink-soft:#4A544D; --muted:#7B827A;
+  --grass:#3F5A48; --grass-deep:#22322A; --sand:#CDBB98; --salt:#8DA4AC; --brass:#9C7B4E;
+  --line:rgba(30,39,34,.16);
+  --serif:'Cormorant Garamond','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --sans:'Jost','Avenir Next','Segoe UI',system-ui,sans-serif;
+  --wrap:min(1180px,calc(100% - 48px));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{width:var(--wrap);margin:0 auto}
+.label{font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.01em}
+em{font-style:italic}
+
+/* Concept banner */
+.concept{background:var(--grass-deep);color:#E9E4D6;font-size:13px;letter-spacing:.02em;text-align:center;padding:9px 16px}
+.concept b{font-weight:500}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:rgba(245,241,232,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.mark{display:flex;align-items:center;gap:14px;text-decoration:none}
+.mark .mono{width:40px;height:40px}
+.mark .name{font-family:var(--serif);font-size:25px;letter-spacing:.02em;line-height:1}
+.mark .name small{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.links{display:flex;align-items:center;gap:34px;font-size:14px;letter-spacing:.04em}
+.links a{text-decoration:none;color:var(--ink-soft);transition:color .2s}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border:1px solid var(--ink);border-radius:999px;font-family:var(--sans);font-size:13.5px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:transparent;transition:background .25s,color .25s;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--grass)}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(3px)}
+.menu-btn{display:none}
+
+/* Hero */
+.hero{position:relative;padding:clamp(56px,9vw,120px) 0 clamp(48px,7vw,90px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,80px);align-items:center}
+.plate-wrap{display:flex;flex-direction:column;gap:16px;align-items:center}
+.hero h1{font-size:clamp(50px,6.6vw,96px);margin-top:26px}
+.hero h1 em{color:var(--grass)}
+.hero .lead{margin-top:30px;max-width:30em;font-size:clamp(17px,1.5vw,19px);color:var(--ink-soft)}
+.hero .ctas{margin-top:38px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero .ctas .phone{font-size:14px;letter-spacing:.06em;color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.plate{position:relative;width:100%;aspect-ratio:4/5;border-radius:220px 220px 6px 6px;background:var(--paper-2);overflow:hidden;border:1px solid var(--line)}
+.plate svg{position:absolute;inset:0;width:100%;height:100%}
+.plate-wrap .cap{text-align:center}
+
+/* Credential strip */
+.cred{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cred-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cred-row div{padding:26px 28px;display:flex;flex-direction:column;gap:4px}
+.cred-row div:first-child{padding-left:0}
+.cred-row div+div{border-left:1px solid var(--line)}
+.cred-row b{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.2}
+.cred-row span{font-size:14px;color:var(--muted)}
+
+/* Sections */
+section{padding:clamp(80px,11vw,150px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:clamp(44px,6vw,72px)}
+.sec-head h2{font-size:clamp(40px,5.4vw,72px)}
+.sec-head p{color:var(--ink-soft);max-width:34em}
+
+/* Services */
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.svc article{padding:30px 26px 36px 0;display:flex;flex-direction:column;gap:14px}
+.svc article+article{padding-left:26px;border-left:1px solid var(--line)}
+.svc .num{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--brass)}
+.svc h3{font-size:31px}
+.svc p{font-size:15.5px;color:var(--ink-soft)}
+.svc ul{list-style:none;margin-top:6px;display:flex;flex-direction:column;gap:7px;font-size:14px;color:var(--ink-soft)}
+.svc li{padding-left:18px;position:relative}
+.svc li::before{content:"";position:absolute;left:0;top:.75em;width:9px;height:1px;background:var(--brass)}
+
+/* Coastal band */
+.coastal{background:var(--grass-deep);color:#E9E4D6;position:relative;overflow:hidden}
+.coastal .label{color:#A9B5A6}
+.coastal-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,100px);align-items:center}
+.coastal h2{font-size:clamp(42px,5.6vw,76px);margin-top:22px}
+.coastal h2 em{color:var(--sand)}
+.coastal p{color:#C9CFC3;margin-top:26px;max-width:32em}
+.steps{margin-top:40px;display:flex;flex-direction:column}
+.steps div{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px 0;border-top:1px solid rgba(233,228,214,.16)}
+.steps i{font-family:var(--serif);font-size:24px;color:var(--sand)}
+.steps p{margin-top:0}
+.steps b{font-weight:400;color:#F1ECDF}
+.steps span{display:block;font-size:14.5px;color:#A9B5A6}
+.natives{position:relative;border:1px solid rgba(233,228,214,.18);border-radius:6px;padding:28px 28px 22px}
+.natives svg{width:100%;height:auto}
+.natives .names{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;text-align:center}
+.natives .names b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:19px;color:#F1ECDF}
+.natives .names span{font-size:12px;letter-spacing:.06em;color:#A9B5A6}
+
+/* Approach */
+.approach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:start}
+.approach blockquote{font-family:var(--serif);font-size:clamp(30px,3.6vw,46px);line-height:1.18;color:var(--ink)}
+.approach blockquote em{color:var(--grass)}
+.principles{display:flex;flex-direction:column}
+.principles div{padding:24px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:210px 1fr;gap:20px}
+.principles div:last-child{border-bottom:1px solid var(--line)}
+.principles b{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.2}
+.principles p{font-size:15.5px;color:var(--ink-soft)}
+
+/* Seasons */
+.seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.season{background:var(--paper-2);border-radius:6px;padding:26px 24px 28px;display:flex;flex-direction:column;gap:10px}
+.season svg{width:54px;height:54px}
+.season h3{font-size:30px;margin-top:48px}
+.season p{font-size:14.5px;color:var(--ink-soft)}
+
+/* Work (photo slots) */
+.frames{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+.frame{position:relative;aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:repeating-linear-gradient(135deg,var(--paper-2) 0 12px,#E7E0D1 12px 13px)}
+.frame:first-child{aspect-ratio:auto}
+.frame svg{position:absolute;left:50%;top:44%;width:42%;transform:translate(-50%,-50%);opacity:.5}
+.frame .tag{position:absolute;left:16px;bottom:16px;right:16px;background:var(--paper);padding:12px 14px;border-radius:4px;font-size:13px;color:var(--ink-soft)}
+.frame .tag b{display:block;font-family:var(--serif);font-weight:500;font-size:19px;color:var(--ink)}
+
+/* Contact */
+.contact{background:var(--paper-2)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,100px)}
+.contact h2{font-size:clamp(44px,6vw,84px);margin-top:20px}
+.contact .direct{margin-top:34px;display:flex;flex-direction:column;gap:14px}
+.contact .direct a{font-family:var(--serif);font-size:26px;text-decoration:none;border-bottom:1px solid var(--line);align-self:flex-start;padding-bottom:2px}
+.contact .direct span{font-size:13px;letter-spacing:.06em;color:var(--muted)}
+.area{margin-top:34px;font-size:15px;color:var(--ink-soft)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(30,39,34,.35);padding:8px 0 10px;border-radius:0;outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:var(--grass)}
+.field textarea{min-height:96px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{font-size:13.5px;letter-spacing:.02em;text-transform:none;font-weight:400;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;transition:all .2s}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips input:checked+span{color:var(--paper)}
+.chips label:has(input:checked){background:var(--ink);border-color:var(--ink);color:var(--paper)}
+form .btn{justify-self:start}
+.sent{grid-column:1/-1;font-family:var(--serif);font-size:24px;color:var(--grass)}
+
+footer{padding:40px 0 48px;font-size:13px;color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:28px}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.draw .stroke{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);transition:stroke-dashoffset 2.6s cubic-bezier(.3,.6,.2,1)}
+.draw.in .stroke{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.draw .stroke{stroke-dashoffset:0;transition:none}}
+
+@media (max-width:980px){
+  .links a:not(.btn){display:none}
+  .hero-grid,.coastal-grid,.approach,.contact-grid,.sec-head{grid-template-columns:minmax(0,1fr)}
+  .plate{max-width:420px;width:100%;justify-self:center}
+  .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc article:nth-child(3){padding-left:0;border-left:0}
+  .svc article:nth-child(n+3){border-top:1px solid var(--line)}
+  .seasons{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .frames{grid-template-columns:1fr 1fr}
+  .frame:first-child{grid-column:1/-1;aspect-ratio:16/10}
+}
+@media (max-width:420px){.mark .name small{display:none}}
+@media (max-width:620px){
+  :root{--wrap:calc(100% - 32px)}
+  body{font-size:16px}
+  .nav{height:66px}
+  .mark .name{font-size:22px}
+  .links .btn{padding:10px 14px;font-size:11.5px}
+  .cred-row{grid-template-columns:minmax(0,1fr)}
+  .cred-row div,.cred-row div:first-child{padding:18px 0}
+  .links .btn{white-space:nowrap}
+  .mark .mono{width:34px;height:34px}
+  .cred-row div+div{border-left:0;border-top:1px solid var(--line)}
+  .svc{grid-template-columns:minmax(0,1fr)}
+  .svc article,.svc article+article{padding:26px 0 30px;border-left:0}
+  .svc article+article{border-top:1px solid var(--line)}
+  .principles div{grid-template-columns:minmax(0,1fr);gap:6px}
+  .seasons{grid-template-columns:minmax(0,1fr)}
+  .season{min-height:0}
+  .season h3{margin-top:14px}
+  .frames{grid-template-columns:minmax(0,1fr)}
+  .frame,.frame:first-child{aspect-ratio:4/3}
+  form{grid-template-columns:minmax(0,1fr)}
+  .natives{padding:20px 16px 16px}
+}
+</style>
+</head>
+<body>
+
+<div class="concept"><b>Concept preview</b> by Neon &amp; Main for PS Yardwork, to talk through on our call. Wording and services are a starting point, not final.</div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="mark" href="#top" aria-label="PS Yardwork, home">
+      <svg class="mono" viewBox="0 0 80 80" aria-hidden="true">
+        <circle cx="40" cy="40" r="38" fill="none" stroke="#1E2722" stroke-width="1.2"/>
+        <circle cx="40" cy="40" r="33" fill="none" stroke="#1E2722" stroke-width=".6"/>
+        <text x="40" y="49" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="27" font-style="italic" fill="#1E2722">PS</text>
+        <path d="M40 60 C 40 55, 40 54, 40 53 M40 58 C 36 55, 34 54, 32 55 M40 58 C 44 55, 46 54, 48 55" fill="none" stroke="#3F5A48" stroke-width="1"/>
+      </svg>
+      <span class="name">PS Yardwork<small>Westerly, Rhode Island</small></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#coastal">Coastal work</a>
+      <a href="#approach">Approach</a>
+      <a class="btn" href="#contact">Request a visit</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="padding-top:clamp(56px,9vw,120px)">
+    <div class="wrap hero-grid">
+      <div class="rv">
+        <span class="label">Garden care · Westerly &amp; the shoreline</span>
+        <h1>Gardens kept with <em>quiet</em> care, by the sea.</h1>
+        <p class="lead">Thoughtful garden care, seasonal cleanups and coastal buffer work for homes in Westerly and along the shore. A small, careful practice, certified to work near the water.</p>
+        <div class="ctas">
+          <a class="btn solid" href="#contact">Request a visit <span class="arr">→</span></a>
+          <a class="phone" href="tel:+14016222688">(401) 622-2688</a>
+        </div>
+      </div>
+      <div class="plate-wrap rv" aria-hidden="true">
+      <div class="plate">
+        <svg class="draw" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice">
+          <rect x="0" y="300" width="400" height="200" fill="#8DA4AC" fill-opacity=".14"/>
+          <path d="M0 420 C 60 384, 130 396, 200 410 S 330 396, 400 408 L 400 500 L 0 500Z" fill="#CDBB98" fill-opacity=".42"/>
+          <circle class="stroke" cx="276" cy="168" r="40" fill="none" stroke="#9C7B4E" stroke-width=".9"/>
+          <line class="stroke" x1="0" y1="300" x2="400" y2="300" stroke="#8DA4AC" stroke-width="1"/>
+          <path class="stroke" d="M40 326 C 70 322, 92 330, 122 326 M210 334 C 240 330, 262 338, 292 334 M120 352 C 150 348, 172 356, 202 352 M290 358 C 316 354, 336 360, 362 356" fill="none" stroke="#8DA4AC" stroke-width=".9"/>
+          <path class="stroke" d="M0 420 C 60 384, 130 396, 200 410 S 330 396, 400 408" fill="none" stroke="#B39E78" stroke-width="1.1"/>
+          <g fill="none" stroke="#1E2722" stroke-width="1.05" stroke-linecap="round">
+            <path class="stroke" d="M300 500 C 302 430, 314 360, 304 262"/>
+            <path class="stroke" d="M308 500 C 318 440, 338 396, 366 366"/>
+            <path class="stroke" d="M294 500 C 286 440, 270 400, 248 372"/>
+            <path class="stroke" d="M314 500 C 330 456, 354 432, 388 420"/>
+            <path class="stroke" d="M290 500 C 288 450, 282 410, 276 330"/>
+            <path class="stroke" d="M304 262 l -8 -12 M304 262 l 7 -13 M302 276 l -9 -8 M306 282 l 9 -7 M304 294 l -8 -7 M276 330 l -7 -11 M276 330 l 7 -10 M275 342 l -8 -7"/>
+            <path class="stroke" d="M352 500 C 352 450, 360 410, 372 352 M372 352 l -6 -11 M372 352 l 7 -10 M370 364 l -8 -6"/>
+          </g>
+          <g fill="none" stroke="#3F5A48" stroke-width="1.05" stroke-linecap="round">
+            <path class="stroke" d="M196 500 C 196 420, 200 330, 208 232"/>
+            <path class="stroke" d="M197 452 C 180 444, 170 436, 164 424 M199 410 C 216 404, 226 396, 232 384 M202 368 C 186 360, 178 352, 174 342 M204 320 C 218 314, 226 306, 230 296"/>
+            <path class="stroke" d="M228 500 C 230 440, 238 390, 250 318 M233 430 C 246 424, 254 416, 258 406"/>
+          </g>
+          <g fill="#9C7B4E">
+            <circle cx="208" cy="228" r="2.8"/><circle cx="202" cy="238" r="2.4"/><circle cx="214" cy="240" r="2.4"/><circle cx="205" cy="250" r="2.2"/><circle cx="213" cy="254" r="2.2"/><circle cx="198" cy="258" r="2"/><circle cx="208" cy="216" r="2.2"/><circle cx="216" cy="226" r="2"/><circle cx="200" cy="226" r="2"/><circle cx="210" cy="264" r="1.8"/>
+            <circle cx="250" cy="314" r="2.4"/><circle cx="245" cy="323" r="2"/><circle cx="255" cy="325" r="2"/><circle cx="249" cy="333" r="1.8"/><circle cx="250" cy="304" r="1.9"/>
+          </g>
+          <g fill="none" stroke="#1E2722" stroke-width="1" stroke-linecap="round">
+            <path class="stroke" d="M58 500 C 64 460, 84 410, 116 368"/>
+            <path d="M0 0 C 7 -6, 20 -6, 28 0 C 20 6, 7 6, 0 0Z M2 0 L 25 0" transform="translate(70 452) rotate(-150) scale(1.0)" fill="none" stroke="#1E2722" stroke-width="1"/><path d="M0 0 C 7 -6, 20 -6, 28 0 C 20 6, 7 6, 0 0Z M2 0 L 25 0" transform="translate(78 436) rotate(-40) scale(1.05)" fill="none" stroke="#1E2722" stroke-width="1"/><path d="M0 0 C 7 -6, 20 -6, 28 0 C 20 6, 7 6, 0 0Z M2 0 L 25 0" transform="translate(88 420) rotate(-160) scale(0.95)" fill="none" stroke="#1E2722" stroke-width="1"/><path d="M0 0 C 7 -6, 20 -6, 28 0 C 20 6, 7 6, 0 0Z M2 0 L 25 0" transform="translate(96 404) rotate(-55) scale(0.95)" fill="none" stroke="#1E2722" stroke-width="1"/><path d="M0 0 C 7 -6, 20 -6, 28 0 C 20 6, 7 6, 0 0Z M2 0 L 25 0" transform="translate(104 390) rotate(-140) scale(0.85)" fill="none" stroke="#1E2722" stroke-width="1"/><path d="M0 0 C 7 -6, 20 -6, 28 0 C 20 6, 7 6, 0 0Z M2 0 L 25 0" transform="translate(110 376) rotate(-75) scale(0.8)" fill="none" stroke="#1E2722" stroke-width="1"/>
+          </g>
+          <g fill="#8DA4AC"><circle cx="80" cy="446" r="3"/><circle cx="86" cy="450" r="3"/><circle cx="78" cy="453" r="2.8"/><circle cx="96" cy="414" r="2.8"/><circle cx="101" cy="418" r="2.6"/></g>
+          <g fill="none" stroke="#1E2722" stroke-width="1.05" stroke-linecap="round">
+            <path class="stroke" d="M24 500 C 22 450, 26 410, 36 360 M36 360 l -6 -11 M36 360 l 7 -10"/>
+            <path class="stroke" d="M140 500 C 136 460, 130 430, 120 404"/>
+          </g>
+        </svg>
+      </div>
+      <span class="cap label">Switchgrass · seaside goldenrod · bayberry</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="cred">
+    <div class="wrap cred-row">
+      <div class="rv"><b>Certified Coastal Invasive Manager</b><span>Trained and certified to work in coastal buffer zones regulated by the RI CRMC</span></div>
+      <div class="rv"><b>Westerly-based</b><span>Watch Hill, Misquamicut, Weekapaug and the nearby shoreline</span></div>
+      <div class="rv"><b>Small by design</b><span>A limited number of gardens, so each one gets real attention</span></div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><span class="label">Services</span><h2 style="margin-top:18px">What we <em>tend.</em></h2></div>
+        <p>From weekly garden care to the careful work near the water, every visit is planned around your property, your plants and the season.</p>
+      </div>
+      <div class="svc">
+        <article class="rv"><span class="num">i.</span><h3>Garden care</h3><p>Regular visits that keep beds, borders and shrubs looking settled and cared for.</p><ul><li>Weeding and edging</li><li>Pruning and deadheading</li><li>Mulch and bed upkeep</li></ul></article>
+        <article class="rv"><span class="num">ii.</span><h3>Seasonal cleanups</h3><p>Opening the garden in spring and putting it to bed in fall, done thoroughly.</p><ul><li>Spring cleanup</li><li>Fall cleanup and leaves</li><li>Storm debris</li></ul></article>
+        <article class="rv"><span class="num">iii.</span><h3>Planting</h3><p>New beds, refreshed borders and containers, with plants chosen for salt, wind and sand.</p><ul><li>Bed design and planting</li><li>Native plantings</li><li>Seasonal containers</li></ul></article>
+        <article class="rv"><span class="num">iv.</span><h3>Coastal buffers</h3><p>Invasive plant removal and native restoration in regulated buffer zones near the water.</p><ul><li>Invasive removal</li><li>Native replanting</li><li>Ongoing buffer care</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="coastal" id="coastal">
+    <div class="wrap coastal-grid">
+      <div class="rv">
+        <span class="label">Coastal work</span>
+        <h2>Working near the water takes <em>more care.</em></h2>
+        <p>Land along the shore and wetlands is protected by Rhode Island's Coastal Resources Management Council. Clearing invasive plants in those buffer zones has to be done by a certified manager, the right way, with natives planted back in their place.</p>
+        <div class="steps">
+          <div><i>1</i><p><b>Walk the property</b><span>We look at what's growing, what's invasive and where the buffer starts.</span></p></div>
+          <div><i>2</i><p><b>Remove what doesn't belong</b><span>Invasives come out carefully, within what the buffer rules allow.</span></p></div>
+          <div><i>3</i><p><b>Plant back natives</b><span>Grasses and shrubs that hold the soil, handle salt and look at home on the coast.</span></p></div>
+        </div>
+      </div>
+      <div class="natives rv" aria-hidden="true">
+        <svg class="draw" viewBox="0 0 480 300">
+          <g fill="none" stroke="#E9E4D6" stroke-width="1.05" stroke-linecap="round">
+            <path class="stroke" d="M80 290 C 78 230, 70 170, 52 110" style="--len:190"/>
+            <path class="stroke" d="M86 290 C 90 220, 100 160, 116 96" style="--len:200"/>
+            <path class="stroke" d="M74 290 C 66 240, 50 210, 30 194" style="--len:110"/>
+            <path class="stroke" d="M92 290 C 104 240, 126 210, 146 196" style="--len:110"/>
+            <path class="stroke" d="M116 96 l -7 -12 M116 96 l 8 -11 M114 108 l -9 -8 M52 110 l -9 -9 M52 110 l 3 -13" style="--len:30"/>
+            <path class="stroke" d="M240 290 C 240 220, 244 150, 250 70" style="--len:230"/>
+            <path class="stroke" d="M242 240 C 226 232, 216 224, 210 214 M244 200 C 260 194, 270 186, 276 176 M246 160 C 230 152, 222 144, 218 134" style="--len:60"/>
+            <path class="stroke" d="M392 292 C 398 260, 414 226, 432 190" />
+          </g>
+          <g><path d="M0 0 C 7 -6, 20 -6, 28 0 C 20 6, 7 6, 0 0Z M2 0 L 25 0" transform="translate(398 272) rotate(-160) scale(1.05)" fill="none" stroke="#E9E4D6" stroke-width="1"/><path d="M0 0 C 7 -6, 20 -6, 28 0 C 20 6, 7 6, 0 0Z M2 0 L 25 0" transform="translate(404 256) rotate(-35) scale(1.05)" fill="none" stroke="#E9E4D6" stroke-width="1"/><path d="M0 0 C 7 -6, 20 -6, 28 0 C 20 6, 7 6, 0 0Z M2 0 L 25 0" transform="translate(412 240) rotate(-150) scale(1)" fill="none" stroke="#E9E4D6" stroke-width="1"/><path d="M0 0 C 7 -6, 20 -6, 28 0 C 20 6, 7 6, 0 0Z M2 0 L 25 0" transform="translate(418 226) rotate(-50) scale(0.95)" fill="none" stroke="#E9E4D6" stroke-width="1"/><path d="M0 0 C 7 -6, 20 -6, 28 0 C 20 6, 7 6, 0 0Z M2 0 L 25 0" transform="translate(424 212) rotate(-130) scale(0.85)" fill="none" stroke="#E9E4D6" stroke-width="1"/><path d="M0 0 C 7 -6, 20 -6, 28 0 C 20 6, 7 6, 0 0Z M2 0 L 25 0" transform="translate(428 200) rotate(-80) scale(0.8)" fill="none" stroke="#E9E4D6" stroke-width="1"/></g>
+          <g fill="#CDBB98"><circle cx="250" cy="66" r="3"/><circle cx="244" cy="78" r="2.6"/><circle cx="256" cy="80" r="2.6"/><circle cx="248" cy="92" r="2.2"/><circle cx="256" cy="96" r="2.2"/><circle cx="240" cy="98" r="2"/><circle cx="250" cy="54" r="2.2"/></g>
+          <g fill="#8DA4AC"><circle cx="404" cy="268" r="3.2"/><circle cx="411" cy="272" r="3.2"/><circle cx="403" cy="276" r="3"/><circle cx="414" cy="238" r="3"/><circle cx="420" cy="241" r="2.8"/></g>
+        </svg>
+        <div class="names">
+          <div><b>Switchgrass</b><span>Holds the dune</span></div>
+          <div><b>Seaside goldenrod</b><span>Late color for pollinators</span></div>
+          <div><b>Bayberry</b><span>Salt-tough, fragrant</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap approach">
+      <div class="rv">
+        <span class="label">Approach</span>
+        <blockquote style="margin-top:22px">A garden should look <em>cared for,</em> not worked on. Quiet, tidy, and right for the place it grows.</blockquote>
+      </div>
+      <div class="principles rv">
+        <div><b>One point of contact</b><p>You deal with the same person from the first walk-through to the last fall visit.</p></div>
+        <div><b>Planned by season</b><p>A simple plan for the year, so the right work happens at the right time.</p></div>
+        <div><b>Native first</b><p>Plants that belong on the coast need less water, less fuss and stand up to salt and wind.</p></div>
+        <div><b>Left better</b><p>Every visit ends with the beds clean, the edges crisp and nothing left behind.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><span class="label">Through the year</span><h2 style="margin-top:18px">A garden in <em>four seasons.</em></h2></div>
+        <p>Most clients start with a seasonal plan: the right visits at the right time, so there's nothing to remember.</p>
+      </div>
+      <div class="seasons">
+        <div class="season rv"><svg viewBox="0 0 54 54" fill="none" stroke="#3F5A48" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M27 48 V22"/><path d="M27 30 C 18 28, 14 22, 14 14 C 22 16, 26 22, 27 30Z"/><path d="M27 24 C 34 22, 38 16, 38 9 C 31 11, 28 17, 27 24Z"/></svg><h3>Spring</h3><p>Cleanup, edging, fresh mulch, first pruning and new plantings.</p></div>
+        <div class="season rv"><svg viewBox="0 0 54 54" fill="none" stroke="#9C7B4E" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><circle cx="27" cy="27" r="9"/><path d="M27 8v6M27 40v6M8 27h6M40 27h6M13.5 13.5l4.2 4.2M36.3 36.3l4.2 4.2M13.5 40.5l4.2-4.2M36.3 17.7l4.2-4.2"/></svg><h3>Summer</h3><p>Regular garden care, deadheading and keeping beds tidy through the busy months.</p></div>
+        <div class="season rv"><svg viewBox="0 0 54 54" fill="none" stroke="#9C7B4E" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M12 42 C 12 24, 26 12, 44 10 C 42 28, 30 42, 12 42Z"/><path d="M12 42 L 32 22"/></svg><h3>Fall</h3><p>Leaf and fall cleanup, cutting back, and the best time for coastal planting.</p></div>
+        <div class="season rv"><svg viewBox="0 0 54 54" fill="none" stroke="#8DA4AC" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M27 8v38M10.5 17.5l33 19M10.5 36.5l33-19"/><path d="M22 10l5 5 5-5M22 44l5-5 5 5"/></svg><h3>Winter</h3><p>Storm checks, dormant pruning, and planning next year's garden together.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div><span class="label">Recent work</span><h2 style="margin-top:18px">Gardens we <em>keep.</em></h2></div>
+        <p>Your own photos of finished work will live here: wide, calm shots of beds and coastal plantings. A phone and a simple shot list is all it takes.</p>
+      </div>
+      <div class="frames">
+        <div class="frame rv"><svg viewBox="0 0 120 120" fill="none" stroke="#7B827A" stroke-width="1.2" stroke-linecap="round"><path d="M10 96 H110"/><path d="M60 96 C 58 70, 52 50, 40 30 M64 96 C 66 72, 74 52, 88 36 M56 96 C 50 80, 38 70, 24 64"/><circle cx="92" cy="26" r="9"/></svg><div class="tag"><b>Photo to come</b>A wide shot of a finished coastal garden</div></div>
+        <div class="frame rv"><svg viewBox="0 0 120 120" fill="none" stroke="#7B827A" stroke-width="1.2" stroke-linecap="round"><path d="M10 96 H110"/><path d="M60 96 C 58 70, 52 50, 40 30 M64 96 C 66 72, 74 52, 88 36 M56 96 C 50 80, 38 70, 24 64"/><circle cx="92" cy="26" r="9"/></svg><div class="tag"><b>Photo to come</b>A fresh bed, crisp edges</div></div>
+        <div class="frame rv"><svg viewBox="0 0 120 120" fill="none" stroke="#7B827A" stroke-width="1.2" stroke-linecap="round"><path d="M10 96 H110"/><path d="M60 96 C 58 70, 52 50, 40 30 M64 96 C 66 72, 74 52, 88 36 M56 96 C 50 80, 38 70, 24 64"/><circle cx="92" cy="26" r="9"/></svg><div class="tag"><b>Photo to come</b>A native buffer planting</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="rv">
+        <span class="label">Request a visit</span>
+        <h2>Let's walk <em>your garden.</em></h2>
+        <div class="direct">
+          <a href="tel:+14016222688">(401) 622-2688</a>
+          <a href="mailto:ps.yardwork@gmail.com">ps.yardwork@gmail.com</a>
+          <span>Replies within one business day</span>
+        </div>
+        <p class="area">Serving Westerly, Watch Hill, Misquamicut, Weekapaug and the nearby shoreline.</p>
+      </div>
+      <form class="rv" id="visit" onsubmit="event.preventDefault();this.innerHTML='<p class=&quot;sent&quot;>Thank you. This is a preview, so nothing was sent.</p>'">
+        <div class="field"><label for="n">Name</label><input id="n" autocomplete="name"></div>
+        <div class="field"><label for="p">Phone or email</label><input id="p"></div>
+        <div class="field full"><label for="a">Property town</label><input id="a" placeholder="Westerly, Watch Hill..."></div>
+        <div class="field full"><label>Interested in</label>
+          <div class="chips">
+            <label><input type="checkbox"><span>Garden care</span></label>
+            <label><input type="checkbox"><span>Seasonal cleanup</span></label>
+            <label><input type="checkbox"><span>Planting</span></label>
+            <label><input type="checkbox"><span>Coastal buffer work</span></label>
+          </div>
+        </div>
+        <div class="field full"><label for="m">Tell us about the garden</label><textarea id="m" placeholder="Size, what's there now, anything near the water..."></textarea></div>
+        <button class="btn solid" type="submit">Send request <span class="arr">→</span></button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>PS Yardwork, LLC · Westerly, Rhode Island</span>
+    <span>RI CRMC Certified Coastal Invasive Manager</span>
+    <span>Concept by Neon &amp; Main</span>
+  </div>
+</footer>
+
+<script>
+// Measure each drawn line so it can "draw itself" in
+document.querySelectorAll('.draw .stroke').forEach(p => {
+  try { const l = Math.ceil(p.getTotalLength()); p.style.setProperty('--len', l); } catch (e) {}
+});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); e.target.querySelectorAll('.draw').forEach(d => d.classList.add('in')); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.rv, .draw').forEach(el => io.observe(el));
+const hd = document.querySelector('header');
+addEventListener('scroll', () => hd.classList.toggle('scrolled', scrollY > 10), { passive: true });
+</script>
+</body>
+</html>
